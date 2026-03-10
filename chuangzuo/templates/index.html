@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}创作天地 - 首页{% endblock %}
+{% block content %}
+
+<div class="hero-banner text-center py-5 mb-5">
+    <h1 class="display-4 fw-bold">✍️ 创作天地</h1>
+    <p class="lead text-muted">上传你的歌词、小说、诗词，自动完成专业排版</p>
+    <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg me-2">立即上传</a>
+    <a href="{{ url_for('browse') }}" class="btn btn-outline-secondary btn-lg">浏览作品</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 text-center border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="fs-1 mb-3">🎵</div>
+                <h5>歌词排版</h5>
+                <p class="text-muted">统一段落格式，突出歌词结构</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="fs-1 mb-3">📖</div>
+                <h5>小说排版</h5>
+                <p class="text-muted">自动首行缩进，段落清晰美观</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="fs-1 mb-3">🌸</div>
+                <h5>诗词排版</h5>
+                <p class="text-muted">统一标点符号，古典韵味十足</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mb-3">📚 最新作品</h4>
+<div class="row g-3">
+    {% for work in works %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <span class="badge bg-secondary mb-2">{{ work.type_label }}</span>
+                <h6 class="card-title">{{ work.title }}</h6>
+                <p class="card-text text-muted small">{{ work.formatted_content[:80] }}...</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between">
+                <small class="text-muted">{{ work.author.username }}</small>
+                <a href="{{ url_for('work_detail', work_id=work.id) }}" class="btn btn-sm btn-outline-primary">查看</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">暂无作品，<a href="{{ url_for('upload') }}">成为第一个上传者！</a></p>
+    {% endfor %}
+</div>
+{% endblock %}

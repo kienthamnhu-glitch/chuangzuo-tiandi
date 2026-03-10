@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}浏览作品{% endblock %}
+{% block content %}
+<h3 class="mb-3">🔍 浏览作品</h3>
+<div class="mb-4">
+    <a href="{{ url_for('browse') }}?type=all" class="btn btn-sm {% if current_type == 'all' %}btn-primary{% else %}btn-outline-secondary{% endif %} me-1">全部</a>
+    <a href="{{ url_for('browse') }}?type=lyrics" class="btn btn-sm {% if current_type == 'lyrics' %}btn-primary{% else %}btn-outline-secondary{% endif %} me-1">🎵 歌词</a>
+    <a href="{{ url_for('browse') }}?type=novel" class="btn btn-sm {% if current_type == 'novel' %}btn-primary{% else %}btn-outline-secondary{% endif %} me-1">📖 小说</a>
+    <a href="{{ url_for('browse') }}?type=poem" class="btn btn-sm {% if current_type == 'poem' %}btn-primary{% else %}btn-outline-secondary{% endif %}">🌸 诗词</a>
+</div>
+<div class="row g-3">
+    {% for work in works.items %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <span class="badge bg-secondary mb-2">{{ work.type_label }}</span>
+                <h6 class="card-title">{{ work.title }}</h6>
+                <p class="card-text text-muted small">{{ work.formatted_content[:80] }}...</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between">
+                <small class="text-muted">{{ work.author.username }}</small>
+                <a href="{{ url_for('work_detail', work_id=work.id) }}" class="btn btn-sm btn-outline-primary">查看</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">暂无作品</p>
+    {% endfor %}
+</div>
+<div class="mt-4">
+    {% if works.has_prev %}
+    <a href="?type={{ current_type }}&page={{ works.prev_num }}" class="btn btn-outline-secondary">上一页</a>
+    {% endif %}
+    {% if works.has_next %}
+    <a href="?type={{ current_type }}&page={{ works.next_num }}" class="btn btn-outline-secondary">下一页</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}上传作品{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h3 class="mb-4">📤 上传作品</h3>
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.title.label(class='form-label fw-bold') }}
+                        {{ form.title(class='form-control', placeholder='请输入作品标题') }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.work_type.label(class='form-label fw-bold') }}
+                        {{ form.work_type(class='form-select') }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.content.label(class='form-label fw-bold') }}
+                        {{ form.content(class='form-control', rows=15, placeholder='在这里粘贴你的作品内容...') }}
+                        <div class="form-text">系统将自动根据类型进行排版，无需手动调整格式</div>
+                    </div>
+                    {{ form.submit(class='btn btn-primary w-100 btn-lg') }}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

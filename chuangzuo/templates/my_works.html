@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}我的作品{% endblock %}
+{% block content %}
+<h3 class="mb-4">📚 我的作品</h3>
+<div class="row g-3">
+    {% for work in works %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <span class="badge bg-secondary mb-2">{{ work.type_label }}</span>
+                <h6 class="card-title">{{ work.title }}</h6>
+                <p class="card-text text-muted small">{{ work.formatted_content[:80] }}...</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between">
+                <small class="text-muted">{{ work.created_at.strftime('%Y-%m-%d') }}</small>
+                <div>
+                    <a href="{{ url_for('work_detail', work_id=work.id) }}" class="btn btn-sm btn-outline-primary">查看</a>
+                    <a href="{{ url_for('delete_work', work_id=work.id) }}" class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('确定删除？')">删除</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">还没有作品，<a href="{{ url_for('upload') }}">去上传第一篇！</a></p>
+    {% endfor %}
+</div>
+{% endblock %}

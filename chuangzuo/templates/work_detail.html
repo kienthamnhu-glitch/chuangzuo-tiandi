@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ work.title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <a href="{{ url_for('browse') }}" class="btn btn-sm btn-outline-secondary">← 返回</a>
+            {% if current_user.is_authenticated and current_user.id == work.author_id %}
+            <a href="{{ url_for('delete_work', work_id=work.id) }}"
+               class="btn btn-sm btn-outline-danger"
+               onclick="return confirm('确定删除这篇作品吗？')">删除</a>
+            {% endif %}
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header bg-white py-3">
+                <span class="badge bg-primary mb-2">{{ work.type_label }}</span>
+                <h2 class="mb-1">{{ work.title }}</h2>
+                <small class="text-muted">
+                    作者：{{ work.author.username }} ·
+                    发布于 {{ work.created_at.strftime('%Y年%m月%d日') }}
+                </small>
+            </div>
+            <div class="card-body p-4">
+                <div class="work-content">
+                    {{ work.formatted_content | replace('\n', '<br>') | safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
